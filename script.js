@@ -183,7 +183,7 @@
         return;
       }
       err.hidden = true;
-      done.textContent = 'Sample only: on the real site, this request goes to Irida Optical\'s Google Sheet and the staff get an alert. Nothing was sent.';
+      done.textContent = 'Demo only: on the real site, this request goes to Irida Optical\'s Google Sheet and the staff get an alert. Nothing was sent.';
       done.hidden = false;
       form.reset();
     });
