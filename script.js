@@ -108,8 +108,10 @@
       buttons([['Book an eye exam', bookStart], back]);
     }
     function branches() {
-      say('<b>Mandaluyong:</b> 73-E Shaw Blvd, across JRU<br><b>Marikina:</b> 38 Bayan-Bayanan Ave, across St. Vincent Hospital');
-      say('Open: Mon–Fri 10:30 AM–5 PM, Sat–Sun 10:30 AM–6 PM <mark>[confirm]</mark>');
+      say('<b>Mandaluyong</b><br>Pin location: Irida Specs Optical and Cafe<br>Address: 73E Daang Bakal, Shaw Blvd., Mandaluyong City<br>(In front of JRU traffic light)');
+      say('<b>Marikina</b><br>Pin location: Irida Optical Marikina<br>Address: 38 Bayan-Bayanan Ave., Marikina City<br>(In front of St. Vincent Hospital, beside Bank of Commerce)');
+      say('We are open daily!<br>Monday–Friday: 10:30 AM–5:00 PM<br>Saturday–Sunday: 10:30 AM–6:00 PM');
+      say('Payment options, in store: Cash, Visa / Mastercard / JCB, QR Ph.');
       buttons([['Book an eye exam', bookStart], back]);
     }
     function staff() {

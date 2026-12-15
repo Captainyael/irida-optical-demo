@@ -6,8 +6,9 @@
 <title>Frames: Irida Optical demo site (preview)</title>
 <meta name="description" content="Demo frame gallery made by Yael of Clearline Studio for Irida Optical. Not the official Irida Optical site.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <link rel="stylesheet" href="tabbar.css?v=2">
+<link rel="stylesheet" href="shop.css?v=1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -37,7 +38,7 @@
   <section class="page-head" aria-labelledby="g-title">
     <h1 id="g-title">Frames</h1>
     <p class="lead">A few of the shapes you can try on in the shop. Irida carries 1,000 to 2,000+ frames, so come in and see the rest.</p>
-    <p class="fine">Sample photos (free stock), not Irida's actual frames. Irida's own photos and prices go here. <mark>[frame photos and prices]</mark></p>
+    <p class="demo-note"><b>Demo listings.</b> Names, prices and stock are made up to show how the shop could look. Not Irida's real frames or prices. Sample photos (free stock). <mark>[Irida's frames, photos and prices]</mark></p>
     <div class="chips" role="group" aria-label="Filter frames">
       <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
       <button class="chip" type="button" data-filter="classic" aria-pressed="false">Classic</button>
@@ -45,7 +46,16 @@
       <button class="chip" type="button" data-filter="colorful" aria-pressed="false">Colorful</button>
       <button class="chip" type="button" data-filter="clip" aria-pressed="false">Clip-on</button>
     </div>
-    <p class="fine" id="g-count" aria-live="polite"></p>
+    <div class="list-bar">
+      <p class="fine" id="g-count" aria-live="polite"></p>
+      <label class="sort"><span>Sort</span>
+        <select id="g-sort">
+          <option value="featured">Featured</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+        </select>
+      </label>
+    </div>
   </section>
 
   <div class="grid" id="grid"></div>
@@ -59,17 +69,37 @@
   </section>
 </main>
 
-<dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
-  <button class="lb-close" type="button" id="lb-close" aria-label="Close">×</button>
-  <div class="lb-art" id="lb-art"></div>
-  <div class="lb-body">
-    <h2 id="lb-title"></h2>
-    <p id="lb-note"></p>
-    <p class="fine">Price: <mark>[price]</mark> · Colors in stock: <mark>[Irida to confirm]</mark></p>
-    <div class="lb-nav">
-      <a class="btn" href="index.html#book">Book now</a>
-      <button class="btn btn-line" type="button" id="lb-prev">Previous</button>
-      <button class="btn btn-line" type="button" id="lb-next">Next</button>
+<dialog class="pd" id="pd" aria-labelledby="pd-name">
+  <div class="pd-bar">
+    <button class="pd-close" type="button" id="pd-close"><span class="c-phone"><span aria-hidden="true">‹ </span>Back to frames</span><span class="c-desk">Close <span aria-hidden="true">×</span></span></button>
+  </div>
+  <div class="pd-grid">
+    <figure class="pd-photo">
+      <div class="pd-img" id="pd-img"></div>
+      <figcaption>Sample photo (free stock), not Irida's actual frame.</figcaption>
+    </figure>
+    <div class="pd-info">
+      <p class="pd-tag" id="pd-tag" hidden></p>
+      <h2 id="pd-name"></h2>
+      <p class="pd-price"><span id="pd-price"></span> <span class="demo-price">Demo price</span></p>
+      <p class="stock" id="pd-stock"></p>
+      <p class="pd-desc" id="pd-desc"></p>
+      <div class="pd-colors">
+        <p class="pd-label">Colors</p>
+        <ul class="swatch-list" id="pd-colors"></ul>
+      </div>
+      <dl class="pd-specs">
+        <div><dt>Shape</dt><dd id="pd-shape"></dd></div>
+        <div><dt>Material</dt><dd id="pd-material"></dd></div>
+        <div><dt>Size</dt><dd id="pd-size"></dd></div>
+        <div><dt>Suits</dt><dd id="pd-suits"></dd></div>
+      </dl>
+      <p class="pd-incl"><b>What's included:</b> frame, single-vision lenses, hard case and cleaning cloth. <mark>[Irida to confirm]</mark></p>
+      <div class="pd-actions">
+        <a class="btn" href="index.html#book">Book a fitting</a>
+        <button class="btn btn-line" type="button" disabled>Add to cart (coming soon)</button>
+      </div>
+      <p class="fine" id="pd-sku"></p>
     </div>
   </div>
 </dialog>
@@ -87,8 +117,8 @@
   <a href="index.html#faq"><span class="tb-i"><svg class="tb-ic" aria-hidden="true"><use href="#ic-faq"/></svg></span><span>FAQ</span></a>
 </nav>
 
-<script src="frames.js?v=2"></script>
-<script src="gallery.js?v=2"></script>
+<script src="products.js?v=1"></script>
+<script src="gallery.js?v=4"></script>
 <script src="tabbar.js?v=2"></script>
 </body>
 </html>

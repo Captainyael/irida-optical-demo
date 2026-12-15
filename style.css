@@ -98,6 +98,11 @@ mark { background: var(--mark); color: #5b4300; padding: .05em .3em; border-radi
 .branch h3 { font-size: 2rem; }
 .hours { color: #c9d1cb; }
 .band-dark mark { background: #f3dc8a; }
+.branch-info { display: grid; gap: 1.6rem; margin-top: 2rem; padding-top: 1.6rem; border-top: 1px solid rgba(255, 255, 255, .3); }
+.branch-info h3 { font-size: 1.6rem; margin-bottom: .4rem; }
+.branch-info .hours { margin: 0; }
+.pay { list-style: none; padding: 0; margin: 0; color: #c9d1cb; }
+.pay li { padding: .15rem 0; }
 
 .book-grid { display: grid; gap: 2rem; }
 .book-grid > *, .two > *, .chat-grid > *, .price-grid > * { min-width: 0; }
@@ -202,6 +207,7 @@ dialog.lightbox::backdrop { background: rgba(20, 28, 24, .7); backdrop-filter: b
   .price-grid { grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: end; }
   .branches { grid-template-columns: 1fr 1fr; gap: 3rem; background: none; }
   .branch { border-top: 1px solid rgba(255, 255, 255, .3); padding-top: 1.6rem; }
+  .branch-info { grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2.4rem; }
   .book-grid { grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: start; }
   .chat-grid { grid-template-columns: 1fr 1fr; gap: 4rem; }
   .grid { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
