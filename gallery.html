@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frames: Irida Optical sample site (preview)</title>
+<meta name="description" content="Sample frame gallery made by Chong of Clearline Studio for Irida Optical. Not the official Irida Optical site.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sample-bar" role="note">
+  <p><strong>Sample para sa Irida Optical, ginawa ni Chong.</strong> Hindi ito ang official site. <span class="hl">Naka-highlight</span> ang kailangan pang sagutin ng Irida.</p>
+</div>
+
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Irida Optical, home">IRIDA<span>optical</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="gallery.html" aria-current="page">Frames</a>
+    <a href="index.html#visit">The visit</a>
+    <a href="index.html#branches">Branches</a>
+  </nav>
+  <a class="btn btn-small" href="index.html#book">Book now</a>
+</header>
+
+<main>
+  <section class="page-head" aria-labelledby="g-title">
+    <h1 id="g-title">Frames</h1>
+    <p class="lead">A few of the shapes you can try on in the shop. Irida carries 1,000 to 2,000+ frames, so come in and see the rest.</p>
+    <p class="fine">Sample photos (free stock), not Irida's actual frames. Irida's own photos and prices go here. <mark>[litrato at presyo ng frame]</mark></p>
+    <div class="chips" role="group" aria-label="Filter frames">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-filter="classic" aria-pressed="false">Classic</button>
+      <button class="chip" type="button" data-filter="bold" aria-pressed="false">Bold</button>
+      <button class="chip" type="button" data-filter="colorful" aria-pressed="false">Colorful</button>
+      <button class="chip" type="button" data-filter="clip" aria-pressed="false">Clip-on</button>
+    </div>
+    <p class="fine" id="g-count" aria-live="polite"></p>
+  </section>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="band band-dark" aria-labelledby="g-book">
+    <div class="wrap">
+      <h2 id="g-book">Found a shape you like?</h2>
+      <p>Book an eye check, then try it on at the Mandaluyong or Marikina branch. Same-day if your grade is in stock.</p>
+      <a class="btn btn-line-light" href="index.html#book">Book now</a>
+    </div>
+  </section>
+</main>
+
+<dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
+  <button class="lb-close" type="button" id="lb-close" aria-label="Close">×</button>
+  <div class="lb-art" id="lb-art"></div>
+  <div class="lb-body">
+    <h2 id="lb-title"></h2>
+    <p id="lb-note"></p>
+    <p class="fine">Price: <mark>[presyo]</mark> · Colors in stock: <mark>[kumpirmahin ng Irida]</mark></p>
+    <div class="lb-nav">
+      <a class="btn" href="index.html#book">Book now</a>
+      <button class="btn btn-line" type="button" id="lb-prev">Previous</button>
+      <button class="btn btn-line" type="button" id="lb-next">Next</button>
+    </div>
+  </div>
+</dialog>
+
+<footer class="foot">
+  <p class="foot-brand">IRIDA<span>optical</span></p>
+  <p><b>Sample lang ito.</b> Ginawa ni Chong ng Clearline Studio para ipakita sa Irida Optical kung ano ang puwedeng gawin. Hindi ito ang official site. Frame photos are free stock photos from Unsplash, not Irida's actual stock.</p>
+</footer>
+
+<a class="sticky-book" href="index.html#book">Book now</a>
+
+<script src="frames.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>
