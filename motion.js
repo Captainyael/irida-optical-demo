@@ -8,29 +8,41 @@
   var $$ = function (sel, ctx) { return [].slice.call((ctx || document).querySelectorAll(sel)); };
 
   /* ---------- Reveal on scroll ---------- */
-  // [selector, kind]. Siblings that reveal together get a small stagger.
+  // [selector, kind]. Kinds: up, left (comes in from the left), right, alt (left/right in turn),
+  // text (heading: small move from the left + blur to sharp), photo (fade; see motion.css).
+  // Chong (2026-12-15): not everything from below; some sections from the left or right.
   var GROUPS = [
     ['.hero-copy > *', 'up'],
     ['.proof .stat', 'up'],
     ['.band h2, .row-head, .page-head h1', 'text'],
-    ['.page-head .lead, .page-head .demo-note, .page-head .chips, .page-head .list-bar', 'up'],
-    ['.mood, .still', 'photo'],
-    ['.mood figcaption', 'up'],
-    ['.visit li', 'up'],
-    ['.featured .f-card, #frames .fine', 'up'],
-    ['.price-big, .price-grid > div > p, .price-list li', 'up'],
-    ['.branch, .branch-info > div, #branches .fine', 'up'],
-    ['.book-grid > div > p, .privacy, #book-form', 'up'],
-    ['#faq details', 'up'],
-    ['.chat-grid > div > p, .phone', 'up'],
-    ['main > .band-dark .wrap > p, main > .band-dark .wrap > .btn', 'up']
+    ['.page-head .lead, .page-head .demo-note, .page-head .chips, .page-head .list-bar', 'left'],
+    ['.mood', 'photo'],
+    ['.mood figcaption', 'right'],
+    ['.visit li', 'alt'],
+    ['.featured .f-card', 'alt'],
+    ['#frames .fine', 'left'],
+    ['.price-big, .price-grid > div > p', 'left'],
+    ['.still', 'photo'],
+    ['.price-list li', 'right'],
+    ['.branch', 'alt'],
+    ['.branch-info > div', 'alt'],
+    ['#branches .fine', 'left'],
+    ['.book-grid > div > p, .privacy', 'left'],
+    ['#book-form', 'right'],
+    ['#faq details', 'left'],
+    ['.chat-grid > div > p', 'left'],
+    ['.phone', 'right'],
+    ['main > .band-dark .wrap > p, main > .band-dark .wrap > .btn', 'left']
   ];
   var targets = [];
   GROUPS.forEach(function (g) {
-    $$(g[0]).forEach(function (el) {
+    $$(g[0]).forEach(function (el, n) {
       if (el.classList.contains('rv') || el.classList.contains('rv-photo')) return;
-      el.classList.add(g[1] === 'photo' ? 'rv-photo' : 'rv');
-      if (g[1] === 'text') el.classList.add('rv-text');
+      var kind = g[1] === 'alt' ? (n % 2 ? 'right' : 'left') : g[1];
+      el.classList.add(kind === 'photo' ? 'rv-photo' : 'rv');
+      if (kind === 'text') el.classList.add('rv-text');
+      if (kind === 'left') el.classList.add('rv-l');
+      if (kind === 'right') el.classList.add('rv-r');
       targets.push(el);
     });
   });
@@ -40,6 +52,30 @@
     while (s) { if (s.classList.contains('rv') || s.classList.contains('rv-photo')) i++; s = s.previousElementSibling; }
     el.style.setProperty('--d', (Math.min(i, 6) * 0.09) + 's');
   });
+
+  /* ---------- Frames page cards: left column from the left, right column from the right,
+     middle columns from below, in a diagonal stagger (row + column) ---------- */
+  var grid = document.getElementById('grid');
+  function placeCards() {
+    var cards = $$('.pcard', grid);
+    if (!cards.length) return;
+    var lefts = [];
+    cards.forEach(function (c) { if (lefts.indexOf(c.offsetLeft) < 0) lefts.push(c.offsetLeft); });
+    lefts.sort(function (a, b) { return a - b; });
+    var cols = lefts.length;
+    cards.forEach(function (c, i) {
+      var col = lefts.indexOf(c.offsetLeft), row = Math.floor(i / cols);
+      var dir = cols === 1 ? 0 : col === 0 ? -1 : col === cols - 1 ? 1 : 0;
+      c.style.setProperty('--dx', (dir * 56) + 'px');
+      c.style.setProperty('--dy', dir ? '0px' : '30px');
+      c.style.setProperty('--i', row + col);
+    });
+  }
+  if (grid && 'MutationObserver' in window) {
+    // gallery.js re-draws the cards on every filter or sort; place them before they paint.
+    new MutationObserver(placeCards).observe(grid, { childList: true });
+    placeCards();
+  }
 
   /* ---------- Stats count up ---------- */
   var stats = $$('.proof .stat b').map(function (b) {
@@ -70,7 +106,7 @@
       // After the reveal, hand the element back to its normal styles (hover lifts etc.).
       if (el.classList.contains('rv')) {
         var wait = 1100 + parseFloat(el.style.getPropertyValue('--d') || 0) * 1000;
-        setTimeout(function () { el.classList.remove('rv', 'rv-text', 'in'); el.style.removeProperty('--d'); }, wait);
+        setTimeout(function () { el.classList.remove('rv', 'rv-text', 'rv-l', 'rv-r', 'in'); el.style.removeProperty('--d'); }, wait);
       }
       stats.forEach(function (s) { if (e.target.contains(s.el) && !s.done) { s.done = true; countUp(s); } });
     });
@@ -134,7 +170,7 @@
       if (el.classList.contains('in') || !el.classList.contains('rv') && !el.classList.contains('rv-photo')) return false;
       if (el.getBoundingClientRect().bottom < 0) {
         io.unobserve(el);
-        if (el.classList.contains('rv')) { el.classList.remove('rv', 'rv-text'); el.style.removeProperty('--d'); }
+        if (el.classList.contains('rv')) { el.classList.remove('rv', 'rv-text', 'rv-l', 'rv-r'); el.style.removeProperty('--d'); }
         else { el.style.transition = 'none'; el.classList.add('in'); }
         stats.forEach(function (s) { if (el.contains(s.el) && !s.done) { s.done = true; s.el.textContent = s.to.toFixed(s.dec) + s.suf; } });
         return false;
