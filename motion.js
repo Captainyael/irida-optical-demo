@@ -97,21 +97,51 @@
     requestAnimationFrame(step);
   }
 
+  /* Replay (Chong, 2026-12-16: "hindi na siya nag-animate sa second time ... Dapat nag-animate pa rin").
+     Every reveal plays again each time its section comes back on screen. Once an element is well off
+     screen (more than 80px past the edge, so it can't bounce back in), it quietly returns to its
+     hidden start, and the next visit animates it again. */
+  var REST = ['rv', 'rv-text', 'rv-l', 'rv-r'];
+  targets.forEach(function (el) { el._rv = REST.filter(function (c) { return el.classList.contains(c); }); el._d = el.style.getPropertyValue('--d'); });
+  function reveal(el) {
+    if (el._shown) return;
+    el._shown = true;
+    el.classList.add('in');
+    // After the reveal, hand the element back to its normal styles (hover lifts etc.).
+    if (el._rv.length) {
+      var wait = 1100 + parseFloat(el._d || 0) * 1000;
+      el._t = setTimeout(function () { el.classList.remove.apply(el.classList, el._rv.concat('in')); el.style.removeProperty('--d'); }, wait);
+    }
+    stats.forEach(function (s) { if (el.contains(s.el) && !s.done) { s.done = true; countUp(s); } });
+  }
+  function rest(el) {
+    if (!el._shown) return;
+    el._shown = false;
+    clearTimeout(el._t);
+    el.style.transition = 'none';               // jump to the start without animating it off screen
+    if (el._rv.length) { el.classList.add.apply(el.classList, el._rv); if (el._d) el.style.setProperty('--d', el._d); }
+    el.classList.remove('in');
+    void el.offsetWidth;
+    el.style.transition = '';
+    stats.forEach(function (s) { if (el.contains(s.el)) { s.done = false; s.el.textContent = (0).toFixed(s.dec) + s.suf; } });
+  }
   var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      var el = e.target;
-      el.classList.add('in');
-      io.unobserve(el);
-      // After the reveal, hand the element back to its normal styles (hover lifts etc.).
-      if (el.classList.contains('rv')) {
-        var wait = 1100 + parseFloat(el.style.getPropertyValue('--d') || 0) * 1000;
-        setTimeout(function () { el.classList.remove('rv', 'rv-text', 'rv-l', 'rv-r', 'in'); el.style.removeProperty('--d'); }, wait);
-      }
-      stats.forEach(function (s) { if (e.target.contains(s.el) && !s.done) { s.done = true; countUp(s); } });
-    });
+    entries.forEach(function (e) { if (e.isIntersecting) reveal(e.target); });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-  targets.forEach(function (el) { io.observe(el); });
+  var away = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (!e.isIntersecting) rest(e.target); });
+  }, { rootMargin: '80px 0px 80px 0px', threshold: 0 });
+  targets.forEach(function (el) { io.observe(el); away.observe(el); });
+
+  /* Frames page cards replay too: off screen they wait hidden, and on screen the card-in animation runs again. */
+  var cardIn = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.remove('pc-wait'); });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
+  var cardAway = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (!e.isIntersecting) e.target.classList.add('pc-wait'); });
+  }, { rootMargin: '80px 0px 80px 0px', threshold: 0 });
+  function watchCards() { $$('.pcard', grid).forEach(function (c) { if (!c._watched) { c._watched = true; cardIn.observe(c); cardAway.observe(c); } }); }
+  if (grid && 'MutationObserver' in window) { new MutationObserver(watchCards).observe(grid, { childList: true }); watchCards(); }
 
   /* ---------- Hero: frame lines draw on, shine sweeps ---------- */
   var glasses = document.getElementById('hero-glasses');
@@ -121,6 +151,15 @@
       sh.setAttribute('pathLength', '1');
       sh.classList.add(shine ? 'hero-shine' : 'hero-line');
     });
+    // Draw the frame lines again whenever the hero comes back on screen.
+    var heroAway = false;
+    new IntersectionObserver(function (entries) {
+      var e = entries[0];
+      if (!e.isIntersecting) { heroAway = true; return; }
+      if (!heroAway) return;
+      heroAway = false;
+      $$('.hero-line, .hero-shine', glasses).forEach(function (sh) { sh.style.animation = 'none'; void sh.getBoundingClientRect(); sh.style.animation = ''; });
+    }, { threshold: 0 }).observe(glasses);
   }
 
   /* ---------- Parallax: hero art and the big shop photo ---------- */
@@ -162,26 +201,9 @@
       }
     }
   }
-  // A jump (a menu link, the End key) can skip past sections without them ever crossing the screen.
-  // When scrolling settles, show anything already above the screen right away.
-  var settle = null;
-  function catchUp() {
-    targets = targets.filter(function (el) {
-      if (el.classList.contains('in') || !el.classList.contains('rv') && !el.classList.contains('rv-photo')) return false;
-      if (el.getBoundingClientRect().bottom < 0) {
-        io.unobserve(el);
-        if (el.classList.contains('rv')) { el.classList.remove('rv', 'rv-text', 'rv-l', 'rv-r'); el.style.removeProperty('--d'); }
-        else { el.style.transition = 'none'; el.classList.add('in'); }
-        stats.forEach(function (s) { if (el.contains(s.el) && !s.done) { s.done = true; s.el.textContent = s.to.toFixed(s.dec) + s.suf; } });
-        return false;
-      }
-      return true;
-    });
-  }
+  // (A jump past sections needs no catch-up any more: whatever was skipped animates when it is scrolled back to.)
   var onScroll = function () {
     if (!ticking) { ticking = true; requestAnimationFrame(frame); }
-    clearTimeout(settle);
-    settle = setTimeout(catchUp, 160);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });

@@ -36,6 +36,7 @@
 /* Frames page: cards come in one after another, on load and after a filter or sort */
 /* motion.js sets --dx/--dy by column and --i = row + column (diagonal) */
 .motion .pcard { animation: card-in .8s var(--ease-out) backwards; animation-delay: calc(min(var(--i, 0), 9) * 75ms); }
+.motion .pcard.pc-wait { animation: none; opacity: 0; }  /* off screen: waits hidden, replays card-in when back (motion.js) */
 @keyframes card-in { from { opacity: 0; transform: translate3d(var(--dx, 0px), var(--dy, 26px), 0); } }
 
 @media (prefers-reduced-motion: reduce) {
