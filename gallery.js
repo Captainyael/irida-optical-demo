@@ -38,6 +38,7 @@
       var card = document.createElement('article');
       card.className = 'pcard';
       card.id = p.id;
+      card.style.setProperty('--i', i); // stagger order for motion.css
       card.innerHTML =
         '<button class="pcard-open" type="button" aria-haspopup="dialog">' +
           '<span class="ph"><img src="' + p.img + '" alt="' + esc(p.alt) + '" width="' + p.w + '" height="' + p.h + '"' + (i < 4 ? '' : ' loading="lazy"') + ' decoding="async">' +

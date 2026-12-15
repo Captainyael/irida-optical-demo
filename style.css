@@ -51,7 +51,7 @@ mark { background: var(--mark); color: #5b4300; padding: .05em .3em; border-radi
 
 /* Hero: the glasses sharpen the blurry word behind them */
 .hero { padding: clamp(1rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem) var(--gap); max-width: 1280px; margin: 0 auto; }
-.hero-art { margin: 0 -1rem; }
+.hero-art { margin: 0 -1rem; aspect-ratio: 1200 / 460; } /* space kept before script.js draws the SVG, so nothing jumps */
 .hero-art svg { display: block; width: 100%; height: auto; }
 .hero-copy { max-width: 46rem; }
 .kicker { font-size: .8rem; letter-spacing: .22em; color: var(--tort); margin-bottom: .8rem; }
@@ -170,6 +170,7 @@ details p { margin: 0 0 1.2rem; }
 .card-body small { color: var(--muted); }
 .card-body .price { font-size: .85rem; margin-top: .3rem; }
 .card-book { margin-top: auto; padding-top: .7rem; font-weight: 600; font-size: .9rem; min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: .3em; }
+.grid:empty { min-height: 150vh; } /* before gallery.js fills it, keep the band below off screen */
 .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 2rem 0; }
 
 /* Photos */
