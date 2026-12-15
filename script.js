@@ -98,58 +98,58 @@
       });
     };
     var mainButtons = function () {
-      return [['Presyo', price], ['Branches at oras', branches], ['Mag-book ng eye exam', bookStart], ['Kausapin ang staff', staff]];
+      return [['Prices', price], ['Branches and hours', branches], ['Book an eye exam', bookStart], ['Talk to staff', staff]];
     };
-    var menu = function () { say('Ano pa ang maitutulong ko?'); buttons(mainButtons()); };
-    var back = ['Bumalik sa menu', menu];
+    var menu = function () { say('What else can I help with?'); buttons(mainButtons()); };
+    var back = ['Back to menu', menu];
     function price() {
-      say('Ang salamin ay nagsisimula sa <b>₱899</b>. <mark>[ano ang kasama sa ₱899]</mark>');
-      say('Dito sa Messenger namin ipapakita ang catalog at presyo ng lenses. <mark>[catalog]</mark>');
-      buttons([['Mag-book ng eye exam', bookStart], back]);
+      say('Glasses start at <b>₱899</b>. <mark>[what ₱899 includes]</mark>');
+      say('Our lens catalog and prices will be shown here in Messenger. <mark>[catalog]</mark>');
+      buttons([['Book an eye exam', bookStart], back]);
     }
     function branches() {
-      say('<b>Mandaluyong:</b> 73-E Shaw Blvd, tapat ng JRU<br><b>Marikina:</b> 38 Bayan-Bayanan Ave, tapat ng St. Vincent Hospital');
-      say('Bukas: Lun–Biy 10:30 AM–5 PM, Sab–Lin 10:30 AM–6 PM <mark>[kumpirmahin]</mark>');
-      buttons([['Mag-book ng eye exam', bookStart], back]);
+      say('<b>Mandaluyong:</b> 73-E Shaw Blvd, across JRU<br><b>Marikina:</b> 38 Bayan-Bayanan Ave, across St. Vincent Hospital');
+      say('Open: Mon–Fri 10:30 AM–5 PM, Sat–Sun 10:30 AM–6 PM <mark>[confirm]</mark>');
+      buttons([['Book an eye exam', bookStart], back]);
     }
     function staff() {
-      say('Sige! Ipapasa kita sa staff namin. Sasagot sila sa lalong madaling panahon. <mark>[oras ng staff]</mark>');
+      say('Sure! I\'ll pass you to our staff. They\'ll reply as soon as they can. <mark>[staff hours]</mark>');
       buttons([back]);
     }
     function bookStart() {
       booking = {};
-      say('Bago tayo magsimula: gagamitin ng Irida Optical ang pangalan at mobile number mo para lang ayusin ang eye-check booking mo. Itatago ito nang hanggang 6 na buwan at hindi ibebenta.');
-      buttons([['Agree', bookBranch], ['Hindi muna', menu]]);
+      say('Before we start: Irida Optical will use your name and mobile number only to arrange your eye-check booking. It is kept for up to 6 months and never sold.');
+      buttons([['I agree', bookBranch], ['Not now', menu]]);
     }
     function bookBranch() {
-      say('Saang branch?');
+      say('Which branch?');
       buttons([
         ['Mandaluyong', function () { booking.branch = 'Mandaluyong'; bookDay(); }],
         ['Marikina', function () { booking.branch = 'Marikina'; bookDay(); }]
       ]);
     }
     function bookDay() {
-      say('Anong araw?');
+      say('Which day?');
       buttons([
-        ['Ngayon', function () { booking.day = 'Ngayon'; bookTime(); }],
-        ['Bukas', function () { booking.day = 'Bukas'; bookTime(); }],
-        ['Ibang araw', function () { booking.day = 'Ibang araw'; bookTime(); }]
+        ['Today', function () { booking.day = 'Today'; bookTime(); }],
+        ['Tomorrow', function () { booking.day = 'Tomorrow'; bookTime(); }],
+        ['Another day', function () { booking.day = 'Another day'; bookTime(); }]
       ]);
     }
     function bookTime() {
-      say('Anong oras?');
+      say('What time?');
       buttons([
-        ['Umaga', function () { booking.time = 'Umaga'; bookDone(); }],
-        ['Hapon', function () { booking.time = 'Hapon'; bookDone(); }]
+        ['Morning', function () { booking.time = 'Morning'; bookDone(); }],
+        ['Afternoon', function () { booking.time = 'Afternoon'; bookDone(); }]
       ]);
     }
     function bookDone() {
-      say('Sa totoong bot, dito hihingin ang pangalan at mobile number mo.');
-      say('Salamat! Nakatala ang request mo: <b>' + booking.branch + ', ' + booking.day + ', ' + booking.time + '</b>. Tatawag o magte-text ang staff para i-confirm.');
-      say('<i>Preview lang: walang ipinadala.</i>');
+      say('In the real bot, this is where it asks for your name and mobile number.');
+      say('Thank you! Your request is noted: <b>' + booking.branch + ', ' + booking.day + ', ' + booking.time + '</b>. Our staff will call or text you to confirm.');
+      say('<i>Preview only: nothing was sent.</i>');
       buttons([back]);
     }
-    say('Hi! Ako ang automated assistant ng Irida Optical. Ano ang maitutulong ko?');
+    say('Hi! I\'m Irida Optical\'s automated assistant. How can I help?');
     buttons(mainButtons());
   }
 
@@ -183,7 +183,7 @@
         return;
       }
       err.hidden = true;
-      done.textContent = 'Sample lang: on the real site, this request goes to Irida Optical\'s Google Sheet and the staff get an alert. Nothing was sent.';
+      done.textContent = 'Sample only: on the real site, this request goes to Irida Optical\'s Google Sheet and the staff get an alert. Nothing was sent.';
       done.hidden = false;
       form.reset();
     });

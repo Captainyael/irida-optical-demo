@@ -20,7 +20,7 @@
       card.innerHTML =
         '<button class="card-open" type="button" aria-label="View larger: ' + f.name + ', ' + f.color + '"><span class="ph">' + F.frameImg(f, i < 4) + '</span></button>' +
         '<div class="card-body"><b>' + f.name + '</b><small>' + f.color + ' · ' + CAT[f.cat[0]] + '</small>' +
-        '<span class="price"><mark>[presyo]</mark></span>' +
+        '<span class="price"><mark>[price]</mark></span>' +
         '<a class="card-book" href="index.html#book">Book now</a></div>';
       card.querySelector('.card-open').addEventListener('click', function () { open(i); });
       grid.appendChild(card);
